@@ -1,4 +1,21 @@
-# A fully local AI phone attendant for an NEC SL2100
+<p align="center">
+  <img src="https://raw.githubusercontent.com/olliemaller/nec-ai-attendant-writeup/main/images/banner.png" alt="AI Phone Attendant" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/olliemaller/nec-ai-attendant-writeup/actions/workflows/pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/olliemaller/nec-ai-attendant-writeup/pages.yml?branch=main&style=for-the-badge&label=pages&labelColor=000000" alt="Pages"></a>
+  <a href="https://github.com/olliemaller/nec-ai-attendant-writeup/blob/main/LICENSE"><img src="https://img.shields.io/github/license/olliemaller/nec-ai-attendant-writeup?style=for-the-badge&label=licence&color=FFFFFF&labelColor=000000" alt="Licence"></a>
+  <a href="https://olliemaller.github.io/nec-ai-attendant-writeup/"><img src="https://img.shields.io/badge/Read-the%20site-FFFFFF?style=for-the-badge&logo=materialformkdocs&logoColor=white&labelColor=000000" alt="Read the site"></a>
+  <a href="https://maller.com.au/projects/ai-phone-attendant/"><img src="https://img.shields.io/badge/Read-the%20write--up-FFFFFF?style=for-the-badge&labelColor=000000" alt="Read the write-up"></a>
+  <a href="https://maller.com.au/"><img src="https://img.shields.io/badge/Site-maller.com.au-FFFFFF?style=for-the-badge&labelColor=000000" alt="maller.com.au"></a>
+</p>
+
+<p align="center">
+  <b>A fully local AI phone attendant for an NEC SL2100.</b><br>
+  The story, and a step-by-step how-to. Speech recognition, the language model and the voice all run on one home server.
+</p>
+
+---
 
 This is the story, and a step-by-step how-to, of putting a conversational AI receptionist on an
 **NEC SL2100** small business phone system in a family home. Nothing leaves the house: speech
