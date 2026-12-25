@@ -14,7 +14,7 @@ Home Assistant, and can show the attendant's calls and messages through the engi
 
 ## A token for the engine
 
-Create a dedicated Home Assistant user for the attendant (not an administrator), and a long-lived
+Create a dedicated Home Assistant user for the attendant (not an administrator, unless you want phone approvals or message alerts, which need one), and a long-lived
 access token for it (Profile → Security → Long-lived access tokens). Store the token in a file only
 the engine can read, never in the config file or a repository:
 
@@ -36,7 +36,7 @@ Without a token the engine still answers calls; house control and announcements 
 
 ## House control: the conversation API
 
-For internal calls only, the model gets a fourth tool, `house_control(request)`. The engine sends
+For house phones, and callers who have passed the checks, the model gets a fourth tool, `house_control(request)`. The engine sends
 the request, in plain words, to Home Assistant's conversation API and gives the model the spoken
 answer to relay:
 
@@ -79,8 +79,9 @@ one. The engine keeps the `conversation_id` for the length of the call, so follo
 
 `house_control` is refused, in code, for:
 
-* **every outside call.** The tool isn't even offered to the model on an outside call, and if the
-  model calls it anyway the engine refuses;
+* **every outside call, unless the caller has proved who they are** (voice, PIN and phone approval,
+  as set up). Otherwise the tool isn't even offered to the model, and if the model calls it anyway
+  the engine refuses;
 * **security-sensitive requests, even from inside:** anything matching unlock, disarm, arm, alarm
   code, PIN, garage, gate, door lock, security system or camera. The reply is "That can't be done
   over the phone: it has to be done in the Home Assistant app." A desk phone has no idea who is

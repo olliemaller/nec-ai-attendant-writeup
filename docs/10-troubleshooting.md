@@ -166,8 +166,8 @@ loads a model by name.
 
 **Why:** a half-downloaded `kokoro-v1.0.onnx`. The model is over 300 MB and the download was
 interrupted more than once.
-**Fix:** the install script resumes the download and checks the exact file size before it moves the
-file into place. If Kokoro still fails, the engine falls back to Piper and logs why.
+**Fix:** delete the file and run the install script again. It now moves each file into place only once the
+download has finished. If Kokoro still fails, the engine falls back to Piper and logs why.
 
 ### Replies take seconds to start, then come all at once
 

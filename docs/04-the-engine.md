@@ -59,7 +59,7 @@ talks to Asterisk with commands such as `SET VARIABLE`. The engine only needs tw
 * **`result`** with the UUID. The engine pops the call and sets `ATT_ACTION`, `ATT_DIAL`,
   `ATT_TARGET` and `ATT_NAME`.
 
-Both servers only accept connections from the PBX's address (`agi_allowed_peers`), so nothing else on
+Both servers only accept connections from the PBX's address (`allowed_peers`), so nothing else on
 the LAN can start a fake call or read a result.
 
 ## The shape of a call
@@ -192,7 +192,7 @@ Qwen3-30B-A3B on a llama.cpp server, called through the OpenAI-compatible
 | `transfer_call(extension, caller_name)` | always | puts the caller through to an extension in the directory |
 | `take_message(for_person, caller_name, callback_number, message)` | always | saves a message |
 | `end_call(reason)` | always | says goodbye and hangs up |
-| `house_control(request)` | **internal calls only** | passes a request to Home Assistant ([chapter 8](08-home-assistant.md)) |
+| `house_control(request)` | **house phones, or a caller who has passed the checks** | passes a request to Home Assistant ([chapter 8](08-home-assistant.md)) |
 
 The tool is chosen by the model; whether it is **allowed** is decided in code. For example,
 `transfer_call` from an unknown outside caller is refused until the caller has actually said a
@@ -375,4 +375,4 @@ def drain_input(self, gate: int = 0) -> None:
 Every turn is logged with its timings (`stt … s`, `first words after … s`) and every call is
 stored with its transcript, tool calls and outcome. The HTTP API on port 8099 (bearer token) serves
 them to the [dashboard](https://github.com/olliemaller/nec-ai-attendant-dashboard) and pushes live
-events over a WebSocket. The API is documented in the engine's README.
+events over a WebSocket. The API is documented in the engine's `docs/API.md`.
