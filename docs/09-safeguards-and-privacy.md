@@ -32,7 +32,7 @@ flowchart TB
 ### Admission
 
 * **Only the PBX may connect.** The FastAGI and AudioSocket ports accept connections only from the
-  PBX's address (`agi_allowed_peers`). Nothing else on the LAN can start a call or stream audio in.
+  PBX's address (`allowed_peers`). Nothing else on the LAN can start a call or stream audio in.
 * **Internal mode only from a real house phone.** A call is only treated as internal (house
   control allowed, greeted by name) if it came in on 900 **and** its caller number is an extension
   in the directory.
@@ -67,7 +67,7 @@ ever arrive as system messages.
 |---|---|
 | `transfer_call` | extension must be in the directory; outside callers only to `1xx` house phones (not test phones); unknown callers must have said a name; optional message-only policy for unknown or withheld callers |
 | `take_message` | name and message must have been said by the caller ([chapter 4](04-the-engine.md#guards-against-an-over-helpful-model)); recipient must be in the household; at most 2 per call; name cleaned to letters, 40 characters; message cut to 500 characters; the real caller ID is always stored and can't be overwritten |
-| `house_control` | internal calls only; never unlock, disarm, open the garage or gate, or touch cameras ([chapter 8](08-home-assistant.md#what-it-will-never-do)) |
+| `house_control` | house phones, or a caller who has passed the checks; never unlock, disarm, open the garage or gate, or touch cameras ([chapter 8](08-home-assistant.md#what-it-will-never-do)) |
 | `end_call` | always allowed |
 
 When a tool is refused, the model is told why and has to talk to the caller instead.
@@ -105,7 +105,7 @@ are loaded in offline mode. What is kept:
 |---|---|---|
 | Call log: time, number, outcome, timings | engine database | |
 | Transcripts and tool calls | engine database | what Whisper heard and what the attendant said |
-| Messages | engine database | until marked done on the dashboard |
+| Messages | engine database | until marked done on the dashboard and older than `retention_days` |
 | Recordings | `/var/spool/asterisk/monitor/attendant/` on FreePBX | **off by default** |
 
 Sensible settings:

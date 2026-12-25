@@ -32,8 +32,7 @@ def load_kokoro(model_path: str, voices_path: str, threads: int = 6) -> Kokoro:
 ```
 
 The model files (`kokoro-v1.0.onnx`, about 310 MB, and `voices-v1.0.bin`) are downloaded once by the
-install script. The download is resumable and checks the exact file size before the file is moved
-into place, because the download was interrupted more than once.
+install script. Each file is moved into place only once its download has finished, because the download was interrupted more than once.
 
 ### Pronunciation: misaki
 

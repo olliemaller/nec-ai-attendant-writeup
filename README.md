@@ -20,6 +20,10 @@
 
 ---
 
+> **December 2026:** this describes the first build. The engine has grown since (voice ID, PINs, phone
+> approvals, message alerts, quiet hours, caller notes, and working behind the AVA voice agent), and some
+> defaults have changed. Its [README](https://github.com/olliemaller/nec-ai-attendant) is the current reference.
+
 This is the story, and a step-by-step how-to, of putting a conversational AI receptionist on an
 **NEC SL2100** small business phone system in a family home. Nothing leaves the house: speech
 recognition, the language model and the voice all run on one home server.
@@ -60,7 +64,7 @@ flowchart LR
     eng --> stt[faster-whisper<br/>large-v3-turbo<br/>Tesla P4, int8]
     eng --> llm[llama.cpp<br/>Qwen3-30B-A3B<br/>streaming tool calls]
     eng --> tts[Kokoro af_heart<br/>CPU, misaki<br/>Piper fallback]
-    eng -- "conversation API<br/>(internal calls only)" --> ha[Home Assistant]
+    eng -- "conversation API<br/>(house phones or checked callers)" --> ha[Home Assistant]
     eng -- "nec_ai_attendant_call events" --> ha
     ha -- announce / notify --> people([Household])
     pbx -- "transfer: Dial PJSIP/10x@nec-sl2100" --> sl
